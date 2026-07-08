@@ -1,14 +1,22 @@
+using Microsoft.Extensions.DependencyInjection;
+
 public class EnrollmentWorker
 {
-    private readonly IEnrollmentService _service;
+    private readonly IServiceScopeFactory _scopeFactory;
 
-    public EnrollmentWorker(IEnrollmentService service)
+    public EnrollmentWorker(IServiceScopeFactory scopeFactory)
     {
-        _service = service;
+        _scopeFactory = scopeFactory;
     }
 
     public void ProcessBatch()
     {
-        Console.WriteLine("Processing...");
+        using var scope = _scopeFactory.CreateScope();
+
+        var service =
+            scope.ServiceProvider
+                 .GetRequiredService<IEnrollmentService>();
+
+        Console.WriteLine("Scoped service resolved.");
     }
 }
