@@ -55,3 +55,4 @@ C:\Users\USER\tmsapi\TmsApi\obj\Debug\net10.0\refint\TmsApi.dll
 C:\Users\USER\tmsapi\TmsApi\obj\Debug\net10.0\TmsApi.pdb
 C:\Users\USER\tmsapi\TmsApi\obj\Debug\net10.0\TmsApi.genruntimeconfig.cache
 C:\Users\USER\tmsapi\TmsApi\obj\Debug\net10.0\ref\TmsApi.dll
+C:\Users\USER\tmsapi\TmsApi\obj\Debug\net10.0\TmsApi.sourcelink.json
