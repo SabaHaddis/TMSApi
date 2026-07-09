@@ -22,7 +22,7 @@ public class EnrollmentService : IEnrollmentService
             studentId, courseCode, existing.Id);
             return Task.FromResult(existing);
         }
-        
+
         var id = Guid.NewGuid().ToString("N")[..8];
 
         var record = new EnrollmentRecord(

@@ -21,11 +21,11 @@ options.ValidateScopes = true;
 options.ValidateOnBuild = true;
 });
 
-builder.Services
+/*builder.Services
     .AddOptions<PaymentOptions>()
     .BindConfiguration("Payments")
     .ValidateDataAnnotations()
-    .ValidateOnStart();
+    .ValidateOnStart();*/
 
 var app = builder.Build();
 
@@ -40,13 +40,13 @@ app.UseAuthentication();
 
 app.UseAuthorization();
 
-//app.MapControllers();
+app.MapControllers();
 
-app.MapGet("/api/assessments/results", () => Results.Ok(new
-{
-courseCode = "CS-101",
-studentId = "S-001",
-letterGrade = "A"
-})).RequireAuthorization();
+// app.MapGet("/api/assessments/results", () => Results.Ok(new
+// {
+// courseCode = "CS-101",
+// studentId = "S-001",
+// letterGrade = "A"
+// })).RequireAuthorization();
 
 app.Run();
