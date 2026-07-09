@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
 public class EnrollmentService : IEnrollmentService
 {
-    private readonly ConcurrentDictionary<string, EnrollmentRecord> _store = new();
+    private static readonly ConcurrentDictionary<string, EnrollmentRecord> _store = new();
 
     private readonly ILogger<EnrollmentService> _logger;
 

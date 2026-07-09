@@ -4,3 +4,4 @@ public record EnrollmentRecord(
     string CourseCode,
     DateTime EnrolledAt
 );
+public record CreateEnrollmentRequest(string StudentId, string CourseCode);
