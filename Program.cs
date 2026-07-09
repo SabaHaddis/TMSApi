@@ -13,7 +13,7 @@ builder.Services
 builder.Services.AddAuthorization();
 
 builder.Services.AddSingleton<EnrollmentWorker>();
-builder.Services.AddScoped<IEnrollmentService, EnrollmentService>();
+builder.Services.AddSingleton<IEnrollmentService, EnrollmentService>();
 
 builder.Host.UseDefaultServiceProvider(options =>
 {
@@ -34,17 +34,21 @@ var app = builder.Build();
 app.UseMiddleware<RequestLoggingMiddleware>();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
+// Configure the HTTP request pipeline.
 app.UseHttpsRedirection();
+
 app.UseRouting();
+
 app.UseAuthentication();
+
 app.UseAuthorization();
-//app.MapControllers();
+
+app.MapControllers();
 
 app.MapGet("/api/error", () =>
 {
-throw new TmsDatabaseException("Simulated database failure for ProblemDetails testing");
+    throw new TmsDatabaseException("Simulated database failure for ProblemDetails testing");
 });
-
 
 // app.MapGet("/api/assessments/results", () => Results.Ok(new
 // {
