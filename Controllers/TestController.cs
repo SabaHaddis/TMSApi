@@ -43,4 +43,24 @@ public class TestController(TmsDbContext context) : ControllerBase
             return BadRequest(new { Message = ex.Message });
         }
     }
+    [HttpGet("translation-fixed-server")]
+    public IActionResult TestServerSide()
+    {
+        var students = context.Students
+            .Where(s => s.GPA >= 3.5m)
+            .ToList();
+
+        return Ok(students);
+    }
+
+    [HttpGet("translation-fixed-client")]
+    public IActionResult TestClientSide()
+    {
+        var students = context.Students
+            .AsEnumerable() // pulls all rows into app memory
+            .Where(s => IsHonorRoll(s.GPA))
+            .ToList();
+
+        return Ok(students);
+    }
 }
