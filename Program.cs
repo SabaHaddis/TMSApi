@@ -26,11 +26,11 @@ builder.Host.UseDefaultServiceProvider(options =>
 builder.Services.AddProblemDetails();
 
 
-/*builder.Services
+builder.Services
     .AddOptions<PaymentOptions>()
     .BindConfiguration("Payments")
     .ValidateDataAnnotations()
-    .ValidateOnStart();*/
+    .ValidateOnStart();
 
 var app = builder.Build();
 
@@ -39,10 +39,6 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
     app.MapScalarApiReference();
-}
-else
-{
-    app.UseExceptionHandler();
 }
 app.UseExceptionHandler();
 app.UseStatusCodePages();
